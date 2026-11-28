@@ -1,3 +1,354 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>02-ai-services</title></head>
-<body><h1>02-ai-services</h1><p>Declare a Java interface, and LangChain4J generates the implementation that calls Claude.</p></body></html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Said Olano | Senior Engineering Manager & Java Engineering Lead</title>
+  <meta name="description" content="Said Olano, Senior Engineering Manager and Java Engineering Lead. 21+ years in software engineering: cloud, AI integration and global teams.">
+  <link rel="icon" href="assets/said-olano.jpg">
+  <style>
+    /* ---------- Themes ---------- */
+    :root, [data-theme="midnight"] {
+      --bg: #070b1f;
+      --bg-2: #0d1538;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.12);
+      --text: #f4f7ff;
+      --muted: #a9b4d6;
+      --accent: #22d3ee;
+      --accent-2: #6366f1;
+      --glow: rgba(34,211,238,0.35);
+    }
+    [data-theme="daylight"] {
+      --bg: #f5f7fb;
+      --bg-2: #e6ecf8;
+      --card: #ffffff;
+      --border: #d5deef;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #0891b2;
+      --glow: rgba(37,99,235,0.2);
+    }
+    [data-theme="emerald"] {
+      --bg: #04130e;
+      --bg-2: #08261c;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.12);
+      --text: #ecfdf5;
+      --muted: #9fd9c2;
+      --accent: #34d399;
+      --accent-2: #14b8a6;
+      --glow: rgba(52,211,153,0.35);
+    }
+    [data-theme="sunset"] {
+      --bg: #140a10;
+      --bg-2: #2a1222;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.12);
+      --text: #fff4ef;
+      --muted: #e7b9a8;
+      --accent: #fb923c;
+      --accent-2: #f43f5e;
+      --glow: rgba(251,146,60,0.35);
+    }
+
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, var(--bg-2), var(--bg)) fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    .todo { outline: 1px dashed var(--accent); outline-offset: 2px; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; letter-spacing: .5px; color: var(--text); }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: .95rem; }
+    .theme-switch { display: flex; gap: 6px; align-items: center; }
+    .theme-switch label { font-size: .8rem; color: var(--muted); margin-right: 4px; }
+    .theme-btn {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--border); cursor: pointer;
+      background: var(--c); transition: transform .15s;
+    }
+    .theme-btn:hover { transform: scale(1.12); }
+    .theme-btn[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+    .wip { width: 120px; height: auto; border-radius: 12px; display: block; margin-bottom: 18px; border: 1px solid var(--border); }
+    .eyebrow { display: inline-block; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; letter-spacing: -1px; }
+    .role { margin-top: 14px; font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); }
+    .role strong { color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+    .tag { font-size: .85rem; padding: 6px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #05111f; border: none;
+      box-shadow: 0 10px 30px -10px var(--glow);
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+    .hero-visual { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 30px 60px -20px var(--glow); }
+    .hero-visual img { width: 100%; height: auto; display: block; max-width: 520px; margin: 0 auto; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 56px 0; }
+    .section-title { font-size: 1.6rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: .95rem; }
+    .card ul { padding-left: 18px; }
+    .stat { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+
+    /* ---------- Links ---------- */
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .link-card { display: flex; flex-direction: column; gap: 4px; }
+    .link-card small { color: var(--muted); word-break: break-all; }
+    .copy-btn { cursor: pointer; font: inherit; border: none; }
+    .copy-btn.done { background: linear-gradient(135deg, #059669, #10b981); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chip { font-size: .9rem; padding: 8px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    .chip:hover { border-color: var(--accent); text-decoration: none; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; font-size: .82rem; color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; background: var(--card); vertical-align: middle; }
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,0.2); }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: .9rem; }
+    footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+      .hero-visual { order: -1; }
+      .nav-links { display: none; }
+    }
+    .update-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .update-overlay[hidden] { display: none; }
+    .update-box { background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; max-width: 420px; width: 100%; color: var(--text); box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6); }
+    .update-box h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .update-box p { color: var(--muted); font-size: .95rem; margin-bottom: 20px; }
+    .update-box .btn { cursor: pointer; font: inherit; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">SAID<span>.</span>OLANO</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#impact">Impact</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Choose theme">
+        <label for="themes">Theme</label>
+        <button class="theme-btn" data-set-theme="midnight" title="Midnight" aria-label="Midnight theme" style="--c:#0d1538"></button>
+        <button class="theme-btn" data-set-theme="daylight" title="Daylight" aria-label="Daylight theme" style="--c:#f5f7fb"></button>
+        <button class="theme-btn" data-set-theme="emerald" title="Emerald" aria-label="Emerald theme" style="--c:#08261c"></button>
+        <button class="theme-btn" data-set-theme="sunset" title="Sunset" aria-label="Sunset theme" style="--c:#2a1222"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero">
+      <div>
+        <img class="wip" src="assets/work-in-progress.jpg" alt="Work in progress" width="120" height="90">
+        <span class="eyebrow">Engineering Leadership</span>
+        <span class="badge"><span class="dot"></span>Available for new roles</span>
+        <h1>Said Olano</h1>
+        <p class="role"><strong>Senior Engineering Manager</strong> · Java Engineering Lead</p>
+        <div class="tags">
+          <span class="tag">Cloud</span>
+          <span class="tag">AI Integration</span>
+          <span class="tag">Global Teams</span>
+          <span class="tag">Java &amp; Spring</span>
+          <span class="tag">Cloud-Native Architecture</span>
+        </div>
+        <div class="cta">
+          <button class="btn copy-btn" id="copy-email" type="button" data-email="josesaid@gmail.com">
+            <span class="copy-label">Copy my email</span>
+          </button>
+        </div>
+        <div class="chip-row">
+          <a class="chip" href="https://cv.josesaid.lat/" target="_blank" rel="noopener">📄 View my CV</a>
+          <a class="chip" href="https://skills.josesaid.lat/" target="_blank" rel="noopener">🧠 Skills & expertise</a>
+          <a class="chip" href="https://blog.josesaid.lat/" target="_blank" rel="noopener">✍️ Read my articles</a>
+          <a class="chip" href="https://www.linkedin.com/in/josesaid" target="_blank" rel="noopener">🔗 Connect on LinkedIn</a>
+          <a class="chip" href="https://josesaid.github.io/" target="_blank" rel="noopener">💻 GitHub</a>
+          <a class="chip" href="https://www.youtube.com/@saidolano8010/videos" target="_blank" rel="noopener">▶️ YouTube</a>
+          <a class="chip" href="https://josesaid08.s3.us-east-1.amazonaws.com/site/index.html" target="_blank" rel="noopener">☁️ AWS Site</a>
+          <a class="chip" href="https://dev.to/said_olano" target="_blank" rel="noopener">📝 dev.to</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/said-olano.jpg" alt="Said Olano, Senior Engineering Manager and Java Engineering Lead" width="1280" height="853">
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-sub">Over 21 years in software engineering, focused on fintech and digital banking.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="stat">21+</div>
+            <h3>Years in software engineering</h3>
+            <p>From hands-on development to leading engineering organizations and global teams.</p>
+          </div>
+          <div class="card">
+            <h3>Education</h3>
+            <p>M.Sc. in Computer Science and MBA: a blend of deep technical skill and business strategy.</p>
+          </div>
+          <div class="card">
+            <h3>Based in</h3>
+            <p>Guadalajara, Jalisco, Mexico. Bilingual in Spanish and English.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="container">
+        <h2 class="section-title">Expertise</h2>
+        <p class="section-sub">Engineering leadership, architecture and AI, delivered with a strategic focus.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Backend &amp; Architecture</h3>
+            <ul>
+              <li>Java and Spring Boot</li>
+              <li>Microservices and cloud-native design</li>
+              <li>AWS, GCP and OCI</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>AI Engineering</h3>
+            <ul>
+              <li>LLM integration with Spring AI</li>
+              <li>RAG (Retrieval-Augmented Generation)</li>
+              <li>Vector databases and semantic search</li>
+              <li>AI guardrails and function calling</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Leadership &amp; Delivery</h3>
+            <ul>
+              <li>Engineering leadership and strategy</li>
+              <li>Global, cross-functional teams</li>
+              <li>Automation-first delivery workflows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <h2 class="section-title">Engineering Leadership</h2>
+        <p class="section-sub">Strategy, delivery and continuous technical content.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Technical writing</h3>
+            <p>Publishes practical guides on Java, Spring, microservices and cloud on dev.to, and shares them on LinkedIn.</p>
+          </div>
+          <div class="card">
+            <h3>Open source &amp; code</h3>
+            <p>Public Java projects and portfolio documentation on GitHub.</p>
+          </div>
+          <div class="card">
+            <h3>Operations tooling</h3>
+            <p>Hands-on with Jira, ServiceNow, Jenkins, GitHub, GitLab and PowerBI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Said Olano. Engineering Leadership · Strategy · Delivery.</span>
+      <span>Guadalajara, Mexico</span>
+      <span>Last updated: November 23, 2026 · 12:56 PM (Zapopan, Jalisco, Mexico)</span>
+    </div>
+  </footer>
+
+  <div class="update-overlay" id="update-popup" role="dialog" aria-modal="true" aria-labelledby="update-title">
+    <div class="update-box">
+      <h3 id="update-title">New projects: routing-workflow, parallelization-workflow, chain-workflow, orchestrator-workers and evaluator-optimizer</h3>
+      <p>Spring AI agentic patterns, now on GitHub:<br><a href="https://josesaid.github.io/routing-workflow/" target="_blank" rel="noopener"><svg class="pop-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" fill="currentColor" style="vertical-align:-0.125em;margin-right:0.35em"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>routing-workflow</a><br><a href="https://josesaid.github.io/parallelization-workflow/" target="_blank" rel="noopener"><svg class="pop-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" fill="currentColor" style="vertical-align:-0.125em;margin-right:0.35em"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>parallelization-workflow</a><br><a href="https://josesaid.github.io/chain-workflow/" target="_blank" rel="noopener"><svg class="pop-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" fill="currentColor" style="vertical-align:-0.125em;margin-right:0.35em"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>chain-workflow</a><br><a href="https://josesaid.github.io/orchestrator-workers/" target="_blank" rel="noopener"><svg class="pop-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" fill="currentColor" style="vertical-align:-0.125em;margin-right:0.35em"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>orchestrator-workers</a><br><a href="https://josesaid.github.io/evaluator-optimizer/" target="_blank" rel="noopener"><svg class="pop-icon" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" fill="currentColor" style="vertical-align:-0.125em;margin-right:0.35em"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>evaluator-optimizer</a><br>New article on dev.to:<br><a href="https://dev.to/said_olano/tool-based-skill-integration-giving-your-java-agent-an-activateskill-tool-ll7" target="_blank" rel="noopener">Tool-Based Skill Integration: Giving Your Java Agent an activate_skill Tool</a><br>Last updated: November 23, 2026 · 2:41 PM (Zapopan, Jalisco, Mexico)</p>
+      <button class="btn" id="update-close" type="button">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    // Copy email button
+    (function () {
+      const btn = document.getElementById('copy-email');
+      if (!btn) return;
+      const label = btn.querySelector('.copy-label');
+      const original = label.textContent;
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          label.textContent = 'Copied: ' + email;
+        } catch (e) {
+          label.textContent = email;
+        }
+        btn.classList.add('done');
+        setTimeout(() => { label.textContent = original; btn.classList.remove('done'); }, 2200);
+      });
+    })();
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme switcher with persistence (falls back safely if storage is blocked)
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-set-theme]');
+    function setTheme(name) {
+      root.setAttribute('data-theme', name);
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === name)));
+      try { localStorage.setItem('site-theme', name); } catch (e) {}
+    }
+    buttons.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
+    let saved = 'midnight';
+    try { saved = localStorage.getItem('site-theme') || 'midnight'; } catch (e) {}
+    setTheme(saved);
+    (function () {
+      const popup = document.getElementById('update-popup');
+      const close = document.getElementById('update-close');
+      popup.hidden = false;
+      const hide = () => { popup.hidden = true; };
+      close.addEventListener('click', hide);
+      popup.addEventListener('click', e => { if (e.target === popup) hide(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    })();
+  </script>
+</body>
+</html>
